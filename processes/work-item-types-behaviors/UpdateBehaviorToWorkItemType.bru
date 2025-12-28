@@ -1,0 +1,25 @@
+meta {
+  name: UpdateBehaviorToWorkItemType
+  type: http
+  seq: 1
+}
+
+patch {
+  url: https://dev.azure.com/{{org}}/_apis/work/processes/{{processId}}/workitemtypesbehaviors/{{witRefNameForBehaviors}}/behaviors?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  processId:
+  witRefNameForBehaviors:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

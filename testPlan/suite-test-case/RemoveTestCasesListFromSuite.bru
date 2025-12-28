@@ -1,0 +1,27 @@
+meta {
+  name: RemoveTestCasesListFromSuite
+  type: http
+  seq: 1
+}
+
+delete {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/testplan/Plans/{{planId}}/Suites/{{suiteId}}/TestCase?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  testIds: {{testIds}}
+}
+
+vars:pre-request {
+  project:
+  planId:
+  suiteId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

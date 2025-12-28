@@ -1,0 +1,29 @@
+meta {
+  name: MoveGroupToSection
+  type: http
+  seq: 1
+}
+
+put {
+  url: https://dev.azure.com/{{org}}/_apis/work/processes/{{processId}}/workItemTypes/{{witRefName}}/layout/pages/{{pageId}}/sections/{{sectionId}}/groups/{{groupId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  removeFromSectionId: {{removeFromSectionId}}
+}
+
+vars:pre-request {
+  processId:
+  witRefName:
+  pageId:
+  sectionId:
+  groupId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

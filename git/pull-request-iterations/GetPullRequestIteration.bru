@@ -1,0 +1,27 @@
+meta {
+  name: GetPullRequestIteration
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/git/repositories/{{repositoryId}}/pullRequests/{{pullRequestId}}/iterations/{{iterationId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  repositoryId:
+  pullRequestId:
+  iterationId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,28 @@
+meta {
+  name: UpdateComment
+  type: http
+  seq: 1
+}
+
+patch {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/git/repositories/{{repositoryId}}/pullRequests/{{pullRequestId}}/threads/{{threadId}}/comments/{{commentId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  repositoryId:
+  pullRequestId:
+  threadId:
+  commentId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

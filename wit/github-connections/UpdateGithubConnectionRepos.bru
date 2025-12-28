@@ -1,0 +1,25 @@
+meta {
+  name: UpdateGithubConnectionRepos
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/githubconnections/{{connectionId}}/reposBatch?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  connectionId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,26 @@
+meta {
+  name: DeleteFavoriteById
+  type: http
+  seq: 1
+}
+
+delete {
+  url: https://dev.azure.com/{{org}}/_apis/favorite/favorites/{{favoriteId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  artifactType: {{artifactType}}
+  artifactScopeType: {{artifactScopeType}}
+}
+
+vars:pre-request {
+  favoriteId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

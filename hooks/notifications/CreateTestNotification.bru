@@ -1,0 +1,20 @@
+meta {
+  name: CreateTestNotification
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://dev.azure.com/{{org}}/_apis/hooks/testnotifications?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

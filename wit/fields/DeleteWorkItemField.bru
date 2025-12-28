@@ -1,0 +1,25 @@
+meta {
+  name: DeleteWorkItemField
+  type: http
+  seq: 1
+}
+
+delete {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/wit/fields/{{fieldNameOrRefName}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  fieldNameOrRefName:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

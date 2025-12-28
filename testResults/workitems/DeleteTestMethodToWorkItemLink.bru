@@ -1,0 +1,26 @@
+meta {
+  name: DeleteTestMethodToWorkItemLink
+  type: http
+  seq: 1
+}
+
+delete {
+  url: https://vstmr.dev.azure.com/{{org}}/{{project}}/_apis/testresults/testmethods/workitems?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  testName: {{testName}}
+  workItemId: {{workItemId}}
+}
+
+vars:pre-request {
+  project:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,21 @@
+meta {
+  name: GetMeterUsage2
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://advsec.dev.azure.com/{{org}}/_apis/management/meterusage/default?api-version=7.2-preview.3
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.3
+  plan: {{plan}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

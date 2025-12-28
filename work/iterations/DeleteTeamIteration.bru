@@ -1,0 +1,26 @@
+meta {
+  name: DeleteTeamIteration
+  type: http
+  seq: 1
+}
+
+delete {
+  url: https://dev.azure.com/{{org}}/{{project}}/{{team}}/_apis/work/teamsettings/iterations/{{id}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  team:
+  id:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

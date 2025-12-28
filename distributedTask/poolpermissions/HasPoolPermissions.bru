@@ -1,0 +1,25 @@
+meta {
+  name: HasPoolPermissions
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/_apis/distributedtask/pools/{{poolId}}/permissions/{{permissions}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  poolId:
+  permissions:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,28 @@
+meta {
+  name: DownloadPackage
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://pkgs.dev.azure.com/{{org}}/{{project}}/_apis/packaging/feeds/{{feedId}}/pypi/packages/{{packageName}}/versions/{{packageVersion}}/{{fileName}}/content?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  feedId:
+  packageName:
+  packageVersion:
+  fileName:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

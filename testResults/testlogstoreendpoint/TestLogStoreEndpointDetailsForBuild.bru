@@ -1,0 +1,26 @@
+meta {
+  name: TestLogStoreEndpointDetailsForBuild
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://vstmr.dev.azure.com/{{org}}/{{project}}/_apis/testresults/testlogstoreendpoint?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  buildId: {{buildId}}
+  testLogStoreOperationType: {{testLogStoreOperationType}}
+}
+
+vars:pre-request {
+  project:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

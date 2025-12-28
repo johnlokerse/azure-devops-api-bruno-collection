@@ -1,0 +1,25 @@
+meta {
+  name: UpdateReleaseResource
+  type: http
+  seq: 1
+}
+
+patch {
+  url: https://vsrm.dev.azure.com/{{org}}/{{project}}/_apis/release/releases/{{releaseId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  releaseId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

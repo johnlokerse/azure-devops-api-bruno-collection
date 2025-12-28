@@ -1,0 +1,26 @@
+meta {
+  name: ReplaceTemplate
+  type: http
+  seq: 1
+}
+
+put {
+  url: https://dev.azure.com/{{org}}/{{project}}/{{team}}/_apis/wit/templates/{{templateId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  team:
+  templateId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

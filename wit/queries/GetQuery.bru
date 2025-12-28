@@ -1,0 +1,25 @@
+meta {
+  name: GetQuery
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/wit/queries/{{query}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  query:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

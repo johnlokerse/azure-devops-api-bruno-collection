@@ -1,0 +1,27 @@
+meta {
+  name: GetIterationChartImage
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/{{team}}/_apis/work/iterations/{{iterationId}}/chartimages/{{name}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  team:
+  iterationId:
+  name:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

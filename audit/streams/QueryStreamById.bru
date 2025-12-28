@@ -1,0 +1,24 @@
+meta {
+  name: QueryStreamById
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://auditservice.dev.azure.com/{{org}}/_apis/audit/streams/{{streamId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  streamId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

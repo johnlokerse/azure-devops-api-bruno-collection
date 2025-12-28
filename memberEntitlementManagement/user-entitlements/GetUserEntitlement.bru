@@ -1,0 +1,24 @@
+meta {
+  name: GetUserEntitlement
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://vsaex.dev.azure.com/{{org}}/_apis/userentitlements/{{userId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  userId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

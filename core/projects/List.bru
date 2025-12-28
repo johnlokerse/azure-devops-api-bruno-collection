@@ -1,0 +1,20 @@
+meta {
+  name: List
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/_apis/projects?api-version=7.2-preview.4
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.4
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

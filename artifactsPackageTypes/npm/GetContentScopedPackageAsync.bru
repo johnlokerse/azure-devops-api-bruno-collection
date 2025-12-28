@@ -1,0 +1,28 @@
+meta {
+  name: GetContentScopedPackageAsync
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://pkgs.dev.azure.com/{{org}}/{{project}}/_apis/packaging/feeds/{{feedId}}/npm/packages/@{{packageScope}}/{{unscopedPackageName}}/versions/{{packageVersion}}/content?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  feedId:
+  packageScope:
+  unscopedPackageName:
+  packageVersion:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

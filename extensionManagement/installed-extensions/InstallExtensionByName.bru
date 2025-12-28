@@ -1,0 +1,26 @@
+meta {
+  name: InstallExtensionByName
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://extmgmt.dev.azure.com/{{org}}/_apis/extensionmanagement/installedextensionsbyname/{{publisherName}}/{{extensionName}}/{{version}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  publisherName:
+  extensionName:
+  version:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

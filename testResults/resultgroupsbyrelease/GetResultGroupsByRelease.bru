@@ -1,0 +1,26 @@
+meta {
+  name: GetResultGroupsByRelease
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://vstmr.dev.azure.com/{{org}}/{{project}}/_apis/testresults/resultgroupsbyrelease?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  releaseId: {{releaseId}}
+  publishContext: {{publishContext}}
+}
+
+vars:pre-request {
+  project:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

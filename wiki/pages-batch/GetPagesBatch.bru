@@ -1,0 +1,25 @@
+meta {
+  name: GetPagesBatch
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/wiki/wikis/{{wikiIdentifier}}/pagesbatch?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  wikiIdentifier:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

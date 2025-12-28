@@ -1,0 +1,26 @@
+meta {
+  name: GetBuildCodeCoverage
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/test/codecoverage?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  buildId: {{buildId}}
+  flags: {{flags}}
+}
+
+vars:pre-request {
+  project:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,25 @@
+meta {
+  name: GetSubscriptionDiagnostics
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://{{service}}dev.azure.com/{{org}}/_apis/notification/subscriptions/{{subscriptionId}}/diagnostics?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  service:
+  subscriptionId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

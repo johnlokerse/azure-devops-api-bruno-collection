@@ -1,0 +1,20 @@
+meta {
+  name: HeadClient
+  type: http
+  seq: 1
+}
+
+head {
+  url: https://artifacts.dev.azure.com/{{org}}/_apis/symbol/client?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

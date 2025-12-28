@@ -1,0 +1,27 @@
+meta {
+  name: GetTestResultLogsAsync
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://vstmr.dev.azure.com/{{org}}/{{project}}/_apis/testresults/runs/{{runId}}/results/{{resultId}}/testlog?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  type: {{type}}
+}
+
+vars:pre-request {
+  project:
+  runId:
+  resultId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

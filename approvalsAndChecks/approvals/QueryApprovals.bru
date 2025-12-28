@@ -1,0 +1,24 @@
+meta {
+  name: QueryApprovals
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/pipelines/approvals?api-version=7.2-preview.2
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.2
+}
+
+vars:pre-request {
+  project:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

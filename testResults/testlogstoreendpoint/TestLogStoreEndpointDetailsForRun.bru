@@ -1,0 +1,26 @@
+meta {
+  name: TestLogStoreEndpointDetailsForRun
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://vstmr.dev.azure.com/{{org}}/{{project}}/_apis/testresults/runs/{{runId}}/testlogstoreendpoint?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  testLogStoreOperationType: {{testLogStoreOperationType}}
+}
+
+vars:pre-request {
+  project:
+  runId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

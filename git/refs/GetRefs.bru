@@ -1,0 +1,25 @@
+meta {
+  name: GetRefs
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/git/repositories/{{repositoryId}}/refs?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  repositoryId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

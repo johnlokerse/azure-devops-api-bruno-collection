@@ -1,0 +1,25 @@
+meta {
+  name: UpdateWorkItemType
+  type: http
+  seq: 1
+}
+
+patch {
+  url: https://dev.azure.com/{{org}}/_apis/work/processdefinitions/{{processId}}/workitemtypes/{{witRefName}}?api-version=4.1-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 4.1-preview.1
+}
+
+vars:pre-request {
+  processId:
+  witRefName:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

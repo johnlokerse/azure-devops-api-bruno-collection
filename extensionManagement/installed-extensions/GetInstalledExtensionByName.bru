@@ -1,0 +1,25 @@
+meta {
+  name: GetInstalledExtensionByName
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://extmgmt.dev.azure.com/{{org}}/_apis/extensionmanagement/installedextensionsbyname/{{publisherName}}/{{extensionName}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  publisherName:
+  extensionName:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,20 @@
+meta {
+  name: GetWorkArtifactLinkTypes
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/_apis/wit/artifactlinktypes?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

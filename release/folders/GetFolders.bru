@@ -1,0 +1,25 @@
+meta {
+  name: GetFolders
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://vsrm.dev.azure.com/{{org}}/{{project}}/_apis/release/folders/{{path}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  path:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

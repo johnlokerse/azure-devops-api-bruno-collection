@@ -1,0 +1,25 @@
+meta {
+  name: GetRetentionLeasesByMinimalRetentionLeases
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/build/retention/leases?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  leasesToFetch: {{leasesToFetch}}
+}
+
+vars:pre-request {
+  project:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

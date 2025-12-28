@@ -1,0 +1,27 @@
+meta {
+  name: GetMergeBases
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/git/repositories/{{repositoryNameOrId}}/commits/{{commitId}}/mergebases?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+  otherCommitId: {{otherCommitId}}
+}
+
+vars:pre-request {
+  project:
+  repositoryNameOrId:
+  commitId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

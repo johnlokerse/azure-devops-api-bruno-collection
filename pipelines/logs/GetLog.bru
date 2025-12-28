@@ -1,0 +1,27 @@
+meta {
+  name: GetLog
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://dev.azure.com/{{org}}/{{project}}/_apis/pipelines/{{pipelineId}}/runs/{{runId}}/logs/{{logId}}?api-version=7.2-preview.1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  api-version: 7.2-preview.1
+}
+
+vars:pre-request {
+  project:
+  pipelineId:
+  runId:
+  logId:
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
