@@ -14,3 +14,9 @@ It gives you ready-to-run request definitions for every endpoint so you can quic
 
 - Each request mirrors the official REST API specs and includes the latest API version.
 - Request folders are grouped by Azure DevOps area and resource.
+
+## Learn more about
+
+- [Bruno](https://www.usebruno.com/)
+- [Bruno docs](https://docs.usebruno.com/)
+- [Azure DevOps REST API documentation](https://learn.microsoft.com/en-us/rest/api/azure/devops/?view=azure-devops-rest-7.2&WT.mc_id=MVP_323261)
